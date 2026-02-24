@@ -166,7 +166,7 @@ Via excel an image was made. See excel file.
 # step 6: prediction with the kroll model or a custom model
 Using the zip file downloaded in step 2, a folder "ESP_ProSmith" filled with files can be extracted. In this folder, two .ipynb files (jupyter notebook files) can be found, that use .py files in the code folder. When the custom .ipynb is used, the custom predict and inference python files are used, which load a different training file. Unfortunately, the gradient boosting python file in step 5.3 does not yet result in a saved GB model file: only the output is saved. Can we adapt the gradient boosting model so that a saved model will be obtained that we can feed to the .ipynb file (tutorial for prediction). 
 
-### 1. Install Micromamba (if you havent already)
+### 6.1. Install Micromamba (if you havent already)
 
 First, download the Micromamba executable for Linux (64-bit) and make it executable:
 
@@ -199,7 +199,7 @@ To verify the installation, run:
 micromamba --version
 ```
 
-2. Create and Configure the Environment
+### 6.2. Create and Configure the ESP Environment
 
 Create the environment from the provided YAML file and initialize your shell:
 
@@ -213,7 +213,7 @@ eval "$(micromamba shell hook --shell bash)"
 micromamba activate esp_prosmith
 ```
 
-3. Install Dependencies and Jupyter Kernel
+### 6.3. Install Dependencies and Jupyter Kernel
 
 Once the environment is active, install the Python requirements and register the environment as a Jupyter kernel:
 ```Bash
@@ -229,4 +229,11 @@ micromamba install ipykernel
 python -m ipykernel install --user --name esp_prosmith --display-name "Python (esp_prosmith)"
 ```
 
+### 6.4 Select it in your jupyter notebook file
+In JupyterLab:
+	• Open your notebook
+	• Top-right → Kernel
+	• Select Python (esp_prosmith)
+    
+Your notebook now runs inside the micromamba environment
 
