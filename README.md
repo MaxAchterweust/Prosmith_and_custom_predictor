@@ -31,24 +31,30 @@ wget [https://github.com/mamba-org/micromamba-releases/releases/download/2.1.0-0
 
 # Make it executable
 chmod +x micromamba-linux-64
-'''
+
+```
 
 
 Next, move the executable to your user binary directory and add it to your system's PATH.
 
 Run the commands step-by-step:
-Bash
+
+```Bash
 
 mkdir -p ~/bin
 mv micromamba-linux-64 ~/bin/micromamba
 echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
+```
 
-    Note: Alternatively, you can run this as a single one-liner:
+Note: Alternatively, you can run this as a single one-liner:
+```bash
     mkdir -p ~/bin && mv micromamba-linux-64 ~/bin/micromamba && echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+```
 
 Verify that the installation was successful:
-Bash
+```Bash
 
 micromamba --version
+```
 
