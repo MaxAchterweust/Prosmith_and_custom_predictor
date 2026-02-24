@@ -129,3 +129,36 @@ python code/training/training.py \
 ```
 Note: the training.py file might need to be edited because of two errors, regarding state_dict and os.path.exists... block. Another training.py file is added to this github. 
 
+## 5.3 Gradient boosting
+In the training_GB.py file, make an adjustment
+Gpu = 0 has to be: gpu=device.index (line 142)
+
+```bash
+python code/training/training_GB.py --train_dir \
+data/training_data/ESP/train_val/ESP_train_df.csv \
+    --val_dir data/training_data/ESP/train_val/ESP_val_df.csv \
+    --test_dir data/training_data/ESP/train_val/ESP_test_df.csv \
+    --pretrained_model data/training_data/ESP/saved_model/ESP_2gpus_bs48_1e-05_layers6.txt.pkl \
+    --embed_path data/training_data/ESP/embeddings \
+    --save_pred_path data/training_data/ESP/saved_predictions \
+    --num_hidden_layers 6 --num_iter 500 --log_name ESP --binary_task True
+```
+
+## 5.4 mapping
+
+```bash
+import numpy as np
+import pandas as pd
+from os.path import join
+#loading predictions and test set:
+y_pred = np.load(join(data/training_data/ESP/saved_predictions/y_test_pred.npy))
+y_pred_ind = np.load(join(data/training_data/ESP/saved_predictions/test_indices.npy))
+test_df = pd.read_csv(data/training_data/ESP/train_val/ESP_test_df.csv))
+#Mapping predictions to test set:
+test_df["y_pred"] = np.nan
+for k, ind in enumerate(y_pred_ind):
+    test_df["y_pred"][ind] = y_pred[k]
+```
+
+## 5.5 interpreting the data
+Via excel an image was made. See excel file. 
