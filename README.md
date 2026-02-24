@@ -162,3 +162,71 @@ for k, ind in enumerate(y_pred_ind):
 
 ## 5.5 interpreting the data
 Via excel an image was made. See excel file. 
+
+# step 6: prediction with the kroll model or a custom model
+Using the zip file downloaded in step 2, a folder "ESP_ProSmith" filled with files can be extracted. In this folder, two .ipynb files (jupyter notebook files) can be found, that use .py files in the code folder. When the custom .ipynb is used, the custom predict and inference python files are used, which load a different training file. Unfortunately, the gradient boosting python file in step 5.3 does not yet result in a saved GB model file: only the output is saved. Can we adapt the gradient boosting model so that a saved model will be obtained that we can feed to the .ipynb file (tutorial for prediction). 
+
+### 1. Install Micromamba (if you havent already)
+
+First, download the Micromamba executable for Linux (64-bit) and make it executable:
+
+```bash
+# Download the executable
+wget [https://github.com/mamba-org/micromamba-releases/releases/download/2.1.0-0/micromamba-linux-64](https://github.com/mamba-org/micromamba-releases/releases/download/2.1.0-0/micromamba-linux-64)
+
+# Make it executable
+chmod +x micromamba-linux-64
+```
+
+Next, move the executable to your user binary directory and add it to your system's PATH:
+```Bash
+
+# Set up the binary directory and update .bashrc
+mkdir -p ~/bin
+mv micromamba-linux-64 ~/bin/micromamba
+echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+    Tip: You can also run the above steps as a one-liner:
+    ```bash
+    mkdir -p ~/bin && mv micromamba-linux-64 ~/bin/micromamba && echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+    ```
+
+To verify the installation, run:
+```Bash
+
+micromamba --version
+```
+
+2. Create and Configure the Environment
+
+Create the environment from the provided YAML file and initialize your shell:
+
+```Bash
+
+# Create the environment
+micromamba env create -f environment.yml
+
+# Initialize the shell hook and activate
+eval "$(micromamba shell hook --shell bash)"
+micromamba activate esp_prosmith
+```
+
+3. Install Dependencies and Jupyter Kernel
+
+Once the environment is active, install the Python requirements and register the environment as a Jupyter kernel:
+```Bash
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Install specific MKL version and ipykernel
+micromamba install "mkl=2024.0" -c conda-forge
+micromamba install ipykernel
+
+# Register the environment as a Jupyter kernel
+python -m ipykernel install --user --name esp_prosmith --display-name "Python (esp_prosmith)"
+```
+
+
