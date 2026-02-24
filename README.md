@@ -82,6 +82,12 @@ pip install -r requirements.txt
 micromamba install "mkl=2024.0" -c conda-forge
 ```
 
+Configue CUDA to enable using the GPU
+```bash
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+
+
 # Step 4: training a new model or using an existing trained model to make predictions? Decision!
 Decide what you want to do: 
 
@@ -121,4 +127,5 @@ python code/training/training.py \
     --log_name ESP \
     --num_train_epochs 100
 ```
+Note: the training.py file might need to be edited because of two errors, regarding state_dict and os.path.exists... block. Another training.py file is added to this github. 
 
