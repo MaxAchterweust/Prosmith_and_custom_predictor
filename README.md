@@ -17,11 +17,9 @@ The ESP_ProSmith folder can be put in the above kroll repository where you find 
 # step 3: making the environment
 Via the environment and package manager Micromamba we can make the environment that contains the programming language, neural network framework and libraries.
 
-##  Setup & Installation
-
 This project uses [Micromamba](https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html) for fast and efficient environment management. Follow the steps below to install Micromamba and configure the project environment.
 
-### 1. Install Micromamba
+### 3.1. Install Micromamba
 
 First, download the Micromamba executable for Linux (64-bit) and make it executable:
 
@@ -56,5 +54,71 @@ Verify that the installation was successful:
 ```Bash
 
 micromamba --version
+```
+### 3.2. build the environment
+
+Once Micromamba is installed, you can create the project environment using the provided YAML file.
+
+```Bash
+
+# Create the environment
+micromamba env create -f environment.yml
+
+# Initialize the shell hook (for bash)
+eval "$(micromamba shell hook --shell bash)"
+
+# Activate the environment
+micromamba activate prosmith
+```
+### 3.3. install the required dependencies
+
+With the prosmith environment activated, install the remaining Python requirements and specific mathematical libraries:
+```Bash
+
+# Install Python dependencies via pip
+pip install -r requirements.txt
+
+# Install the specific MKL version via conda-forge
+micromamba install "mkl=2024.0" -c conda-forge
+```
+
+# Step 4: training a new model or using an existing trained model to make predictions? Decision!
+Decide what you want to do: 
+
+retrain prosmith with a new dataset? Go to step 5.
+
+Use an earlier trained model to do predictions? Go to step x.
+
+# Step 5: Preprocessing a .csv file to use as input data for training a prosmith model
+These steps are copied from Krolls github prosmith page, heading: "How to train and evaluate a model"
+
+## 5.1 Preprocessing the .csv files to calculate input representations for proteins and small molecules
+
+```bash
+python code/preprocessing/preprocessing.py \
+  --train_val_path data/training_data/ESP/train_val \
+  --outpath data/training_data/ESP/embeddings \
+  --smiles_emb_no 2000 \
+  --prot_emb_no 2000
+```
+Krolls info: "-"train_val_path": specifies, where all training and validation files are stored (with all protein sequences and SMILES strings) -"outpath": specifies, where the calculated ESM-1b and ChemBERTa2 embeddings will be stored -"smiles_emb_no" & "prot_emb_no": specify how many ESM-1b and ChemBERTa2 embeddings are stored in 1 file. 2000 for each variable worked well on a PC with 16GB RAM. Increased numbers might lead to better performance during model training."
+
+Note that train_val is a folder with training, testing and validation csv files. It is advised to only edit the training CSV to for example add extra training info.
+
+## 5.2 Training the ProSmith Transformer Network:
+Kroll: "To train the ProSmith Transformer Network (code is an example to train for the ESP task)"
+```bash
+python code/training/training.py \
+    --train_dir data/training_data/ESP/train_val/ESP_train_df.csv \
+    --val_dir data/training_data/ESP/train_val/ESP_train_df.csv \
+    --save_model_path data/training_data/ESP/saved_model \
+    --embed_path data/training_data/ESP/embeddings \
+    --pretrained_model data/training_data/BindingDB/saved_model/pretraining_IC50_6gpus_bs144_1.5e-05_layers6.txt.pkl \
+    --learning_rate 1e-5 \
+    --num_hidden_layers 6 \
+    --batch_size 24 \
+    --binary_task True \
+    --log_name ESP \
+    --num_train_epochs 100
 ```
 
