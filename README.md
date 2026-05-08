@@ -10,7 +10,7 @@ Download the github files as a Zip and download the data file from Zenodo.
 Follow the repository setup of Kroll
 
 # step 2: the prediction part
-Download the ESP_ProSmith.zip file from this link: https://filesender.surf.nl/?s=download&token=1657ccb9-72fd-424a-97d2-37ceff8b9b58 (only available till 13 april 2026). ESP is the enzyme substrate predictor application that uses the trained prosmith model to make the actual predictions
+Download the ESP_ProSmith.zip file from this link: [https://filesender.surf.nl/?s=download&token=1657ccb9-72fd-424a-97d2-37ceff8b9b58](https://filesender.surf.nl/?s=download&token=12809a48-57f7-41e6-a738-b27010e07e97) (only available till 29 may 2026). ESP is the enzyme substrate predictor application that uses the trained prosmith model to make the actual predictions
 
 The ESP_ProSmith folder can be put in the above kroll repository where you find convenient. I added it to: data/storage_prosmith_a10_500g/ProSmith/data/ESP_ProSmith
 
