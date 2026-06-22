@@ -25,7 +25,7 @@ First, download the Micromamba executable for Linux (64-bit) and make it executa
 
 ```bash
 # Download the executable
-wget [https://github.com/mamba-org/micromamba-releases/releases/download/2.1.0-0/micromamba-linux-64](https://github.com/mamba-org/micromamba-releases/releases/download/2.1.0-0/micromamba-linux-64)
+wget https://github.com/mamba-org/micromamba-releases/releases/download/2.1.0-0/micromamba-linux-64
 
 # Make it executable
 chmod +x micromamba-linux-64
